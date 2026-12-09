@@ -7,6 +7,7 @@ Use this file as the project handoff for future AI-assisted work. Update it when
 - Game: Hearts of Iron IV.
 - Mod/project: The Greater Patriotic War, an intended alternate-history overhaul.
 - Planned opening date: 1 February 1942.
+- The GitHub repository rename was attempted but blocked by a GitHub API 403 (`Resource not accessible by integration`); the remote repository still has its previous slug. The current PR title was updated. A repository admin may need to rename the GitHub repository externally.
 - Scenario premise supplied by the user: Germany captured Moscow and Stalingrad. The Soviet Union remains in the war with its army fighting, but is in a very bad situation. Leningrad is close to falling. The Soviet temporary capital is undecided and will be chosen later.
 - The user wants a vanilla-based historical baseline where feasible, with additional significant world divergences to be specified. Exact details of those other divergences are still open.
 
