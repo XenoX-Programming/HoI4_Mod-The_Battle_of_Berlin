@@ -1,22 +1,22 @@
 bookmarks = {
 	bookmark = {
-		name = BB_FEBRUARY_1942
-		desc = BB_FEBRUARY_1942_DESC
+		name = GPW_FEBRUARY_1942
+		desc = GPW_FEBRUARY_1942_DESC
 		date = 1942.2.1.12
 		picture = GFX_select_date_1936
 		default_country = GER
 
 		GER = {
-			history = BB_GER_FEBRUARY_1942_DESC
+			history = GPW_GER_FEBRUARY_1942_DESC
 		}
 
 		"---" = {
-			history = BB_OTHER_COUNTRIES_DESC
+			history = GPW_OTHER_COUNTRIES_DESC
 		}
 
 		effect = {
 			randomize_weather = 1
-			BB_FEBRUARY_1942_SETUP = yes
+			GPW_FEBRUARY_1942_SETUP = yes
 		}
 	}
 }

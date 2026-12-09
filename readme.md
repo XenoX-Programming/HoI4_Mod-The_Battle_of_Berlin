@@ -1,6 +1,6 @@
-# The Battle of Berlin — Hearts of Iron IV Mod
+# The Greater Patriotic War — Hearts of Iron IV Mod
 
-**The Battle of Berlin** is an alternate-history Hearts of Iron IV overhaul project. Its planned opening is **1 February 1942**, after Germany's victory at the Battle of Moscow.
+**The Greater Patriotic War** is an alternate-history Hearts of Iron IV overhaul project. Its planned opening is **1 February 1942**, after Germany's victory at the Battle of Moscow.
 
 ## Repository layout
 
@@ -15,7 +15,7 @@
 
 ## Current status
 
-The **1 February 1942** bookmark sets up the requested Axis–Soviet war and territorial arrangement. Germany receives all states with cores for Poland, Lithuania, Latvia, Estonia, Belarus, and Ukraine. Austria and the specified Sudetenland states are German-owned and cored, while Bohemia and Moravia are German-owned with 50% compliance and no German cores. Hungary receives and cores Southern Slovakia and Zakarpatska Rus; Slovakia is released in Western and Eastern Slovakia. Germany also holds Moscow and Stalingrad. These are state-level map changes, and the mod has not yet been tested in-game. The Soviet temporary capital remains undecided.
+The **1 February 1942** bookmark sets up the requested Axis–Soviet war and territorial arrangement. Germany receives all states with cores for Poland, Lithuania, Latvia, Estonia, Belarus, and Ukraine. Austria and the specified Sudetenland states are German-owned and cored, while Bohemia and Moravia are German-owned with 50% compliance and no German cores. Hungary receives and cores Southern Slovakia and Zakarpatska Rus; Slovakia is a German Reichsprotectorate based in Western and Eastern Slovakia. Germany also holds Moscow and Stalingrad. These are state-level map changes, and the mod has not yet been tested in-game. The Soviet temporary capital remains undecided.
 
 ## Working safely
 

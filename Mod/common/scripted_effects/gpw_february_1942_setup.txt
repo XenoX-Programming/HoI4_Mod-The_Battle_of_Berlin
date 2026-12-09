@@ -1,4 +1,4 @@
-BB_FEBRUARY_1942_SETUP = {
+GPW_FEBRUARY_1942_SETUP = {
 	# Establish the German-led faction, then explicitly place its requested
 	# members in the Soviet war as well as declaring it for Germany if needed.
 	GER = {
@@ -122,7 +122,13 @@ BB_FEBRUARY_1942_SETUP = {
 	}
 
 	# Release Slovakia, then explicitly place it on Western and Eastern Slovakia.
-	GER = { release = SLO }
+	GER = {
+		release = SLO
+		set_autonomy = {
+			target = SLO
+			autonomous_state = autonomy_reichsprotectorate
+		}
+	}
 	70 = {
 		transfer_state_to = SLO # Western Slovakia
 		add_core_of = SLO
