@@ -1,0 +1,27 @@
+bookmarks = {
+	bookmark = {
+		name = BB_FEBRUARY_1942
+		desc = BB_FEBRUARY_1942_DESC
+		date = 1942.2.1.12
+		picture = GFX_select_date_1936
+		default_country = GER
+
+		GER = {
+			history = BB_GER_FEBRUARY_1942_DESC
+		}
+
+		"---" = {
+			history = BB_OTHER_COUNTRIES_DESC
+		}
+
+		effect = {
+			randomize_weather = 1
+
+			# Represent the confirmed German captures at state-level map resolution.
+			GER = {
+				transfer_state = 219 # Moscow
+				transfer_state = 217 # Stalingrad
+			}
+		}
+	}
+}
