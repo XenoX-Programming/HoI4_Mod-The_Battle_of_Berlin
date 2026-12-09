@@ -42,11 +42,19 @@ Additional process from the user's organization request:
 
 - `Mod/descriptor.mod`: basic mod metadata (`The Battle of Berlin`, version `0.1.0`).
 - `Mod/common/bookmarks/battle_of_berlin_1942.txt`: adds a scenario bookmark dated `1942.2.1.12` (1 February 1942 at noon), with Germany as the default selected country and the game's 1936 bookmark artwork reused as a temporary vanilla asset. The bookmark is additive; vanilla start bookmarks are not removed or overridden.
+- `Mod/common/scripted_effects/bb_february_1942_setup.txt`: scenario initialization called by the bookmark.
+  - Adds Italy (ITA), Romania (ROM), Hungary (HUN), and Finland (FIN) to Germany's faction. If Germany is not already at war with SOV, it declares war; each named member not already at war with SOV is explicitly added to Germany's Soviet war with `add_to_war`.
+  - Transfers every state with a core for POL, LIT, LAT, EST, BLR, or UKR to Germany. This interprets the requested starting/core states by national-core membership; Germany does not receive new cores on these transferred states.
+  - Transfers Moscow (219) and Stalingrad (217) to Germany.
+  - Transfers all AUS-core states to Germany and adds German cores.
+  - Transfers North Sudetenland (69), South Sudetenland (972), and Czeské Slezsko (74) to Germany and adds German cores.
+  - Transfers Bohemia (9) and Moravia (75) to Germany, explicitly removes any German cores there, and sets each to 50 compliance.
+  - Transfers Southern Slovakia (664) and Podkarpatská Rus / Zakarpatska Rus (73) to Hungary and adds Hungarian cores.
+  - Releases Slovakia (SLO), then explicitly assigns Western Slovakia (70) and Eastern Slovakia (71) to Slovakia and adds Slovak cores.
 - `Mod/localisation/english/battle_of_berlin_bookmark_l_english.yml`: English bookmark title and descriptions, saved with a UTF-8 BOM.
-- The bookmark effect transfers state 219 (Moscow) and state 217 (Stalingrad) to Germany using `transfer_state`. These IDs correspond to the HOI4 states named Moscow and Stalingrad. State-level transfer is the game-map representation of the user-approved captures, so it transfers each full state rather than only a city province.
-- The bookmark still does **not** recreate the full February 1942 world. Other country/state setups, front lines, and borders remain in progress; the scenario has not been tested in-game.
-- User-approved scenario facts: German capture of Moscow and Stalingrad; the USSR continues fighting with its army; the USSR is in a very bad situation; Leningrad is close to falling; the Soviet temporary capital is undecided and should not be invented.
-- The user prefers using vanilla history as a baseline where feasible, then adjusting for scenario lore. Other major world divergences have not yet been specified.
+- These are state-level changes, not province-only changes. State IDs should be checked against the target game version; no vanilla installation is present here and the scenario has not yet been tested in-game.
+- User-approved scenario facts: Germany captured Moscow and Stalingrad; the USSR continues fighting with its army but is in a very bad situation; Leningrad is close to falling; the Soviet temporary capital is undecided and must not be invented.
+- The user prefers vanilla history as a baseline where feasible. Broader world divergences remain to be specified.
 
 ## Work history
 
@@ -56,13 +64,14 @@ Additional process from the user's organization request:
 - Created the requested folders: `Mod/`, `Graphics/`, `Addfiles/`, `Arch/`, `Temp/`, and `Debugging/Logs/`, with `.gitkeep` placeholders.
 - Added this AI handoff document.
 
-### Scenario start date and initial scenario programming
+### Scenario start date and scenario setup programming
 
 - Read all repository files before beginning each implementation step.
 - Added the February 1942 bookmark and its localisation.
-- Implemented the two user-confirmed captures in the bookmark effect: GER receives Moscow (state 219) and Stalingrad (state 217) via `transfer_state`.
-- The state IDs were checked against the Hearts of Iron IV state reference; in-game loading and control behavior still need testing.
-- Updated the end-user README and this handoff to record the clarified `DDMMYY/HHMM/` log-folder convention, approved lore, state-level capture representation, and current scenario status.
+- Added the scripted setup effect for Axis membership/war, German territorial transfers, cores, compliance, and Slovakia's release, as detailed above.
+- State IDs and scripted-effect syntax were checked against the Hearts of Iron IV wiki references; in-game loading and effect behavior still need testing. References: [Effect](https://hoi4.paradoxwikis.com/Effect), [state list](https://hoi4.paradoxwikis.com/Module:State/List), and [Czechoslovakia](https://hoi4.paradoxwikis.com/Czechoslovakia).
+- Updated the end-user README and this handoff to record the clarified `DDMMYY/HHMM/` log-folder convention, approved lore, state-level scenario setup, and remaining verification needs.
+- In the next implementation step, read all repository files, then added Axis membership, explicit Soviet-war participation, core-based Eastern European transfers, requested Czech/Austrian/Hungarian state ownership/core/compliance changes, and Slovakia's release to the scripted scenario setup. Static checks passed; no game launch was available.
 
 ## Decisions still needed from the user
 
@@ -75,17 +84,21 @@ Already approved:
 - Use vanilla history as the baseline where feasible, then adapt it to the scenario.
 - The user expects some other major divergences, but has not yet specified them.
 
-Before authoring detailed country/state setups, clarify or establish as needed:
+Before expanding the scenario further, clarify or verify as needed:
 
-- Confirm whether transferring the entire Moscow and Stalingrad states is an acceptable abstraction for the captures; the bookmark currently does this because HOI4 ownership is state-based. Adjacent front lines and the exact situation around Leningrad remain unspecified.
+- Confirm whether transferring the entire Moscow and Stalingrad states is an acceptable abstraction for the captures; the bookmark currently does this because HOI4 ownership is state-based.
+- The territorial instruction was implemented as all states with POL/LIT/LAT/EST/BLR/UKR cores. Confirm if “starting states” meant only states those countries own in the 1936 start rather than every state carrying their national core.
+- Confirm that released Slovakia should be independent rather than a German puppet if vanilla history leaves it as a subject.
 - What “Leningrad is close to falling” means mechanically, while preserving that it is not yet captured unless the user says otherwise.
 - Which major divergences should apply elsewhere by 1 February 1942 (for example, United States involvement, Japan's war, and Europe/North Africa).
+- The exact Hearts of Iron IV version used. Fixed state IDs for Czech/South Slovak states should be checked against that installation.
 - How far the requested vanilla baseline should be preserved when the game's underlying history does not supply an accurate 1 February 1942 setup.
 
 Do not invent these consequences. The user's plan is to make map changes later according to new scenario lore; ownership and borders should remain provisional until that lore is agreed.
 
 ## Known issues / unverified items
 
-- No Hearts of Iron IV game installation or vanilla data files are available in this repository, so the bookmark syntax, localization display, start-date loading, and mod launcher discovery have not been tested in-game.
+- No Hearts of Iron IV game installation, target version, or vanilla data files are available in this repository, so bookmark syntax, effect scopes, localization display, state-ID compatibility, war/faction entry, compliance, and country release behavior have not been tested in-game.
 - The bookmark reuses `GFX_select_date_1936` pending an approved scenario image.
-- Aside from the bookmark's transfers of Moscow and Stalingrad to Germany, no country histories, order of battle, war setup, or broader alternate-history world setup have been implemented.
+- The 1942 date does not yet have custom country histories or an order of battle. Other world setup beyond the listed territorial/faction changes is not implemented.
+- The country-core selector for POL/LIT/LAT/EST/BLR/UKR intentionally means every state tagged with those national cores; verify that this matches the user's intent for “starting states.”

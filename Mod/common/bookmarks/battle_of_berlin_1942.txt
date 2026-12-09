@@ -16,12 +16,7 @@ bookmarks = {
 
 		effect = {
 			randomize_weather = 1
-
-			# Represent the confirmed German captures at state-level map resolution.
-			GER = {
-				transfer_state = 219 # Moscow
-				transfer_state = 217 # Stalingrad
-			}
+			BB_FEBRUARY_1942_SETUP = yes
 		}
 	}
 }

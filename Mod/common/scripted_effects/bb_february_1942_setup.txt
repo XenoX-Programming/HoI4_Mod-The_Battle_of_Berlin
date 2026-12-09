@@ -1,0 +1,134 @@
+BB_FEBRUARY_1942_SETUP = {
+	# Establish the German-led faction, then explicitly place its requested
+	# members in the Soviet war as well as declaring it for Germany if needed.
+	GER = {
+		add_to_faction = ITA
+		add_to_faction = ROM
+		add_to_faction = HUN
+		add_to_faction = FIN
+
+		if = {
+			limit = {
+				NOT = { has_war_with = SOV }
+			}
+			declare_war_on = {
+				target = SOV
+				type = annex_everything
+			}
+		}
+	}
+
+	# Do not rely on AI calls to arms: explicitly add any requested Axis member
+	# that is not already fighting the USSR to Germany's existing Soviet war.
+	ITA = {
+		if = {
+			limit = { NOT = { has_war_with = SOV } }
+			add_to_war = {
+				targeted_alliance = GER
+				enemy = SOV
+			}
+		}
+	}
+	ROM = {
+		if = {
+			limit = { NOT = { has_war_with = SOV } }
+			add_to_war = {
+				targeted_alliance = GER
+				enemy = SOV
+			}
+		}
+	}
+	HUN = {
+		if = {
+			limit = { NOT = { has_war_with = SOV } }
+			add_to_war = {
+				targeted_alliance = GER
+				enemy = SOV
+			}
+		}
+	}
+	FIN = {
+		if = {
+			limit = { NOT = { has_war_with = SOV } }
+			add_to_war = {
+				targeted_alliance = GER
+				enemy = SOV
+			}
+		}
+	}
+
+	# Transfer all states with cores belonging to these countries to Germany.
+	# This represents their full starting/core territories at HOI4 state-level
+	# resolution; Germany does not receive new cores on these states.
+	every_state = {
+		limit = {
+			OR = {
+				is_core_of = POL
+				is_core_of = LIT
+				is_core_of = LAT
+				is_core_of = EST
+				is_core_of = BLR
+				is_core_of = UKR
+			}
+		}
+		transfer_state_to = GER
+	}
+
+	# Germany retains the Moscow and Stalingrad states as captured territory.
+	219 = { transfer_state_to = GER } # Moscow
+	217 = { transfer_state_to = GER } # Stalingrad
+
+	# Austria: transfer every Austrian core state and give Germany a core.
+	every_state = {
+		limit = { is_core_of = AUS }
+		transfer_state_to = GER
+		add_core_of = GER
+	}
+
+	# Sudetenland and Czech Silesia: German ownership and cores.
+	69 = {
+		transfer_state_to = GER # North Sudetenland
+		add_core_of = GER
+	}
+	972 = {
+		transfer_state_to = GER # South Sudetenland
+		add_core_of = GER
+	}
+	74 = {
+		transfer_state_to = GER # Czeské Slezsko
+		add_core_of = GER
+	}
+
+	# Bohemia and Moravia become German-occupied, non-core states.
+	9 = {
+		transfer_state_to = GER # Bohemia
+		remove_core_of = GER
+		set_compliance = 50
+	}
+	75 = {
+		transfer_state_to = GER # Moravia
+		remove_core_of = GER
+		set_compliance = 50
+	}
+
+	# Hungary receives Southern Slovakia and Carpathian Ruthenia (Zakarpatska Rus).
+	664 = {
+		transfer_state_to = HUN # Southern Slovakia
+		add_core_of = HUN
+	}
+	73 = {
+		transfer_state_to = HUN # Podkarpatská Rus / Zakarpatska Rus
+		add_core_of = HUN
+	}
+
+	# Release Slovakia, then explicitly place it on Western and Eastern Slovakia.
+	GER = { release = SLO }
+	70 = {
+		transfer_state_to = SLO # Western Slovakia
+		add_core_of = SLO
+	}
+	71 = {
+		transfer_state_to = SLO # Eastern Slovakia
+		add_core_of = SLO
+	}
+}

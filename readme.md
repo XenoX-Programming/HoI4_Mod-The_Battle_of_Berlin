@@ -15,7 +15,7 @@
 
 ## Current status
 
-A first scenario bookmark has been added for **1 February 1942**. The bookmark setup transfers the Moscow and Stalingrad states to Germany to represent the approved captures; the Soviet Union is still fighting under severe pressure, and Leningrad is close to falling. The temporary Soviet capital and broader world changes remain undecided. Hearts of Iron IV represents ownership at state level, so these transfers cover the full states, not just the city provinces. The mod has not yet been tested in-game.
+The **1 February 1942** bookmark sets up the requested Axis–Soviet war and territorial arrangement. Germany receives all states with cores for Poland, Lithuania, Latvia, Estonia, Belarus, and Ukraine. Austria and the specified Sudetenland states are German-owned and cored, while Bohemia and Moravia are German-owned with 50% compliance and no German cores. Hungary receives and cores Southern Slovakia and Zakarpatska Rus; Slovakia is released in Western and Eastern Slovakia. Germany also holds Moscow and Stalingrad. These are state-level map changes, and the mod has not yet been tested in-game. The Soviet temporary capital remains undecided.
 
 ## Working safely
 
